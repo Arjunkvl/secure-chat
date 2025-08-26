@@ -1,2 +1,7 @@
 export const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
-export const cookieOptions = { httpOnly: true, path: "/api" };
+export const cookieOptions = {
+  httpOnly: true,
+  path: "/",
+  secure: false,
+  sameSite: "Strict",
+};

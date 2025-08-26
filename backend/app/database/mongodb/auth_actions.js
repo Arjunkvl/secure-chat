@@ -8,14 +8,17 @@ export async function loginAndGenToken({ username, password }) {
     .db(dbName)
     .collection("user")
     .findOne({ username: username });
-
+  console.log(password);
   const isValid = await bcrypt.compare(password, result.password);
   if (isValid) return genJWT(result._id);
   else return "";
 }
 export async function createNewUser(user) {
   try {
-    const status = await mongoClient.db(dbName).collection("user").insertOne(user);
+    const status = await mongoClient
+      .db(dbName)
+      .collection("user")
+      .insertOne(user);
     return genJWT(status.insertedId);
   } catch (error) {
     console.log(error);

@@ -3,9 +3,9 @@ import {
   loginAndGenToken,
   isUserAvil,
 } from "../../database/mongodb/auth_actions.js";
-import {cookieOptions} from "../../controllers/auth/constants.js" 
+import { cookieOptions } from "../../controllers/auth/constants.js";
 import User from "../../models/user_model.js";
-import redisClient from "../../database/redis/connection_handler.js"
+import redisClient from "../../database/redis/connection_handler.js";
 import bcrypt from "bcrypt";
 import { emailRegex } from "./constants.js";
 import genSha from "./jwt_sha_gen.js";
@@ -50,9 +50,10 @@ export async function signin(req, res) {
   });
   if (token === "") return res.status(401).send("invalid credentials");
   res.cookie("token", token, cookieOptions);
+  console.log("signed in");
   return res.status(200).send("logged in");
 }
 export function logout(req, res) {
   blacklistToken(req.cookies.token);
-  return res.status(200).send('set!');
+  return res.status(200).send("set!");
 }
